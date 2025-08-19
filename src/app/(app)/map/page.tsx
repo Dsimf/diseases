@@ -98,8 +98,8 @@ export default function MapPage() {
             <CardHeader><CardTitle>Map Controls</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               {mapControls.map(control => (
-                <Button key={control.label} variant="secondary" className="w-full justify-start glass-effect">
-                  {control.icon} {control.label}
+                <Button key={control.label} variant="secondary" className="w-full justify-start glass-effect h-auto py-2">
+                  {control.icon} <span className="whitespace-normal text-left">{control.label}</span>
                 </Button>
               ))}
             </CardContent>
