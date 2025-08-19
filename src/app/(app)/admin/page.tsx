@@ -76,6 +76,13 @@ export default function AdminPage() {
                 </div>
                 <Button className="w-full mt-2 accent-gradient">Send Manual Alert</Button>
             </div>
+             <div className="p-4 glass-effect rounded-lg">
+                <h4 className="text-white mb-2">Data Export</h4>
+                <div className="flex space-x-2">
+                    <Button variant="secondary" className="flex-1">Export CSV</Button>
+                    <Button variant="secondary" className="flex-1">Generate Report</Button>
+                </div>
+            </div>
           </CardContent>
         </Card>
       </div>
