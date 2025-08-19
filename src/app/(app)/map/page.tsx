@@ -1,7 +1,7 @@
 import { PageHeader } from '@/components/shared/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { MapPin, Dot } from 'lucide-react';
+import { MapPin, Dot, LocateFixed, Layers, Hospital, Share2 } from 'lucide-react';
 
 const riskLevels = [
   { level: 'Critical', color: 'bg-red-500', gradient: 'danger-gradient', cases: '20+ cases' },
@@ -22,6 +22,13 @@ const mapMarkers = [
     { top: '40%', left: '40%', size: 'w-5 h-5', gradient: 'danger-gradient', pulse: true },
     { top: '70%', right: '30%', size: 'w-3 h-3', gradient: 'warning-gradient', pulse: false },
 ];
+
+const mapControls = [
+  { label: 'Zoom to My Location', icon: <LocateFixed className="mr-2 h-4 w-4" /> },
+  { label: 'Show Heat Map', icon: <Layers className="mr-2 h-4 w-4" /> },
+  { label: 'Show Hospitals', icon: <Hospital className="mr-2 h-4 w-4" /> },
+  { label: 'Share Location', icon: <Share2 className="mr-2 h-4 w-4" /> },
+]
 
 export default function MapPage() {
   return (
@@ -86,6 +93,18 @@ export default function MapPage() {
               ))}
             </CardContent>
           </Card>
+          
+          <Card className="card-gradient rounded-xl shadow-lg border-white/10">
+            <CardHeader><CardTitle>Map Controls</CardTitle></CardHeader>
+            <CardContent className="space-y-3">
+              {mapControls.map(control => (
+                <Button key={control.label} variant="secondary" className="w-full justify-start glass-effect">
+                  {control.icon} {control.label}
+                </Button>
+              ))}
+            </CardContent>
+          </Card>
+
         </div>
       </div>
     </div>
