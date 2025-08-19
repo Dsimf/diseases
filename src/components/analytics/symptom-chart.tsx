@@ -49,7 +49,10 @@ export function SymptomChart() {
       className="mx-auto aspect-square max-h-[250px]"
     >
       <PieChart>
-        <Tooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+        <Tooltip
+          cursor={false}
+          content={<ChartTooltipContent hideLabel />}
+        />
         <Pie
           data={chartData}
           dataKey="value"
@@ -58,8 +61,8 @@ export function SymptomChart() {
           strokeWidth={5}
         />
         <ChartLegend
-            content={<ChartLegendContent nameKey="symptom" />}
-            className="-translate-y-[2px] flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
+          content={<ChartLegendContent nameKey="symptom" />}
+          className="[&>*]:justify-center"
         />
       </PieChart>
     </ChartContainer>
