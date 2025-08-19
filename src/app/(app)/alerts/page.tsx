@@ -1,0 +1,144 @@
+"use client";
+import { PageHeader } from '@/components/shared/page-header';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Siren, ShieldAlert, Info, AlertTriangle } from 'lucide-react';
+import { useAuth } from '@/hooks/use-auth';
+import { formatDistanceToNow } from 'date-fns';
+
+const staticAlerts = [
+  {
+    type: 'Information',
+    title: 'Information',
+    description: 'System update',
+    details: 'AI detection algorithm updated with new symptom patterns. Improved accuracy by 12%.',
+    icon: <Info className="w-6 h-6 text-blue-300" />,
+    color: 'border-blue-500/50',
+    buttonVariant: 'default' as const,
+    buttonText: 'Learn More',
+  },
+];
+
+const alertHistory = [
+    { type: 'Critical', title: 'Critical outbreak alert - Downtown Medical Center', details: 'Flu outbreak confirmed - 23 cases', time: '2 hours ago', status: 'Active', color: 'text-red-400' },
+    { type: 'Warning', title: 'Warning - North Shopping Mall', details: 'Respiratory symptoms cluster - 8 cases', time: '6 hours ago', status: 'Monitoring', color: 'text-yellow-400' },
+    { type: 'Resolved', title: 'Resolved - Central Park Area', details: 'Food poisoning incident - 12 cases', time: '1 day ago', status: 'Resolved', color: 'text-green-400' },
+]
+
+export default function AlertsPage() {
+    const { alerts } = useAuth();
+  
+    const getRiskConfig = (riskLevel: string) => {
+        switch (riskLevel.toLowerCase()) {
+          case 'high':
+          case 'critical':
+            return {
+              icon: <Siren className="w-6 h-6 text-red-300" />,
+              color: 'border-red-500/50',
+              buttonVariant: 'destructive' as const,
+            };
+          case 'moderate':
+            return {
+              icon: <AlertTriangle className="w-6 h-6 text-yellow-300" />,
+              color: 'border-yellow-500/50',
+              buttonVariant: 'secondary' as const,
+            };
+          default:
+            return {
+              icon: <ShieldAlert className="w-6 h-6 text-green-300" />,
+              color: 'border-green-500/50',
+              buttonVariant: 'default' as const,
+            };
+        }
+      };
+
+  return (
+    <div className="p-6">
+      <PageHeader
+        title="Active Alerts"
+        description="Real-time notifications and outbreak warnings"
+      />
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
+        
+        {alerts.map((alert) => {
+            const config = getRiskConfig(alert.riskLevel);
+            return (
+                <Card key={alert.id} className={`card-gradient rounded-xl shadow-lg p-6 ${config.color}`}>
+                    <div className="flex items-center space-x-3 mb-4">
+                        <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center pulse-animation">
+                            {config.icon}
+                        </div>
+                        <div>
+                            <h3 className="text-lg font-semibold text-white">{alert.riskLevel} Alert</h3>
+                            <p className="text-muted-foreground text-sm">{alert.location}</p>
+                        </div>
+                    </div>
+                    <p className="text-gray-300 mb-1"><strong>Symptoms:</strong> {alert.symptoms.join(', ')}</p>
+                    <p className="text-gray-300 mb-4"><strong>Cases:</strong> {alert.caseCount}</p>
+                    {alert.additionalDetails && <p className="text-gray-400 text-sm mb-4">{alert.additionalDetails}</p>}
+                    <div className="flex space-x-2">
+                    <Button className="flex-1" variant={config.buttonVariant}>View Details</Button>
+                    <Button variant="ghost">Dismiss</Button>
+                    </div>
+                </Card>
+            )
+        })}
+
+        {staticAlerts.map((alert, index) => (
+            <Card key={index} className={`card-gradient rounded-xl shadow-lg p-6 ${alert.color}`}>
+                <div className="flex items-center space-x-3 mb-4">
+                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+                        {alert.icon}
+                    </div>
+                    <div>
+                        <h3 className="text-lg font-semibold text-white">{alert.title}</h3>
+                        <p className="text-muted-foreground text-sm">{alert.description}</p>
+                    </div>
+                </div>
+                <p className="text-gray-300 mb-4">{alert.details}</p>
+                <div className="flex space-x-2">
+                <Button className="flex-1" variant={alert.buttonVariant}>{alert.buttonText}</Button>
+                <Button variant="ghost">Dismiss</Button>
+                </div>
+            </Card>
+        ))}
+
+      </div>
+
+      <Card className="card-gradient rounded-xl shadow-lg p-6 border-white/10">
+        <CardContent>
+        <h3 className="text-lg font-semibold text-white mb-4">Alert History</h3>
+        <div className="space-y-4">
+            {alerts.map((alert) => (
+                <div key={alert.id} className="flex items-center space-x-4 p-4 glass-effect rounded-lg">
+                    <div className={`w-3 h-3 ${getRiskConfig(alert.riskLevel).color.replace('border-', 'bg-').split('/')[0]} rounded-full`}></div>
+                    <div className="flex-1">
+                        <p className="text-white font-medium">{alert.riskLevel} alert - {alert.location}</p>
+                        <p className="text-gray-400 text-sm">{alert.symptoms.join(', ')} - {alert.caseCount} cases</p>
+                    </div>
+                    <div className="text-right">
+                        <p className="text-gray-400 text-sm">{formatDistanceToNow(alert.timestamp, { addSuffix: true })}</p>
+                        <span className="text-red-400 text-xs capitalize">AI Detected</span>
+                    </div>
+                </div>
+            ))}
+            {alertHistory.map((alert, index) => (
+                 <div key={index} className="flex items-center space-x-4 p-4 glass-effect rounded-lg">
+                    <div className={`w-3 h-3 ${alert.color.replace('text-', 'bg-')} rounded-full`}></div>
+                    <div className="flex-1">
+                        <p className="text-white font-medium">{alert.title}</p>
+                        <p className="text-gray-400 text-sm">{alert.details}</p>
+                    </div>
+                    <div className="text-right">
+                        <p className="text-gray-400 text-sm">{alert.time}</p>
+                        <span className={`${alert.color} text-xs`}>{alert.status}</span>
+                    </div>
+                </div>
+            ))}
+        </div>
+        </CardContent>
+      </Card>
+
+    </div>
+  );
+}
