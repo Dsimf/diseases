@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
-import { BookOpen, Video, FileText, Scale } from 'lucide-react';
+import { BookOpen, Video, FileText, Scale, Phone, Mail } from 'lucide-react';
 
 
 const faqs = [
@@ -80,6 +80,26 @@ export default function HelpPage() {
                                     <Link href="#">{link.icon} {link.title}</Link>
                                 </Button>
                             ))}
+                        </CardContent>
+                    </Card>
+                     <Card className="card-gradient rounded-xl shadow-lg border-destructive/20">
+                        <CardHeader><CardTitle>Emergency Contact</CardTitle></CardHeader>
+                        <CardContent className="space-y-4">
+                            <p className="text-muted-foreground text-sm">For urgent health emergencies, contact your local emergency services immediately.</p>
+                            <div className="space-y-3">
+                                <div className="flex items-center space-x-3 text-sm">
+                                    <Phone className="w-4 h-4 text-destructive"/>
+                                    <span className="text-white">Emergency: 911</span>
+                                </div>
+                                <div className="flex items-center space-x-3 text-sm">
+                                    <Phone className="w-4 h-4 text-primary"/>
+                                    <span className="text-white">Health Dept: (555) 123-4567</span>
+                                </div>
+                                <div className="flex items-center space-x-3 text-sm">
+                                    <Mail className="w-4 h-4 text-accent"/>
+                                    <span className="text-white">24/7 Support: support@outbreaktracker.com</span>
+                                </div>
+                            </div>
                         </CardContent>
                     </Card>
                 </div>
