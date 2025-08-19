@@ -15,6 +15,7 @@ import {
   LogOut,
   UserPlus,
   LogIn,
+  Menu,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/use-auth';
@@ -101,7 +102,7 @@ export function Sidebar() {
             <Sheet>
                 <SheetTrigger asChild>
                     <Button variant="ghost" size="icon" className="lg:hidden fixed top-4 left-4 z-50 card-gradient border border-white/10">
-                        <LayoutDashboard className="h-5 w-5 text-white" />
+                        <Menu className="h-5 w-5 text-white" />
                         <span className="sr-only">Toggle Menu</span>
                     </Button>
                 </SheetTrigger>
